@@ -1,1 +1,4 @@
-const col=()=>({primaryKey:col,notNull:col,default:col}); export const table=(n,c)=>c;export const integer=col;export const text=col;export const eq=(...x)=>x;export const and=eq;export const lte=eq;
+const col = name => ({ name, primaryKey: () => col(name), notNull: () => col(name), default: () => col(name) })
+export const table = (name, columns) => ({ ...columns, deprecated: () => columns })
+export const integer = col
+export const text = col
